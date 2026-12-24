@@ -10,6 +10,17 @@ import Button from '../../components/button';
 
 const isMac = window.navigator.platform.indexOf('Mac') > -1;
 
+const getStatusCodes = () => [
+	[301, __('The page moved permanently.', 'redirect-txt')],
+	[302, __('The page moved temporarily.', 'redirect-txt')],
+	[303, __('Shows another page after a form is submitted.', 'redirect-txt')],
+	[307, __('Same as 302, but keeps submitted form data.', 'redirect-txt')],
+	[308, __('Same as 301, but keeps submitted form data.', 'redirect-txt')],
+	[403, __('No redirect: access is forbidden.', 'redirect-txt')],
+	[404, __('No redirect: the page is not found.', 'redirect-txt')],
+	[410, __('No redirect: the page is removed permanently.', 'redirect-txt')],
+];
+
 export default function PageRules() {
 	const [savingRules, setSavingRules] = useState(false);
 
@@ -66,6 +77,19 @@ export default function PageRules() {
 						'Provide a list of all your redirect rules. Use a yaml-like format. Each redirect should be in a new line. Each redirect should have a source and a target separated by a colon. For example: /old-url: /new-url',
 						'redirect-txt'
 					)}
+				</div>
+				<div className="redirect-txt-admin-rules-card-description">
+					{__(
+						'Put a status code with a colon, such as 302:, on its own line to use it for all rules below. The default is 301.',
+						'redirect-txt'
+					)}
+					<ul className="redirect-txt-admin-rules-codes">
+						{getStatusCodes().map(([code, description]) => (
+							<li key={code}>
+								<code>{code}</code> {description}
+							</li>
+						))}
+					</ul>
 				</div>
 			</div>
 			{error && (
