@@ -1236,7 +1236,7 @@ class Redirect_Txt_Redirects {
 			status_header( 404 );
 			nocache_headers();
 			include_once get_query_template( '404' );
-			return;
+			exit();
 		}
 
 		wp_safe_redirect( $match_redirect['to'], $match_redirect['status'], 'Redirect.txt' );
