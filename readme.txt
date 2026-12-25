@@ -64,6 +64,29 @@ The same rules without comments:
 	/external: https://google.com/
 	^/news/(.*): /blog/$1
 
+=== Status codes ===
+
+Put a status code with a colon on its own line to use it for all rules below, until the next code. The default is 301.
+
+- `301` - the page moved permanently. Search engines switch to the new address.
+- `302` - the page moved temporarily. Search engines keep the old address.
+- `303` - the same as 302, but a submitted form is never sent again. Use it to show a "thank you" page after a form.
+- `307` - the same as 302, but a submitted form is sent again to the new address.
+- `308` - the same as 301, but a submitted form is sent again to the new address.
+
+These codes show an error instead of redirecting. A rule still needs a target, but it is not used:
+
+- `403` - access is forbidden.
+- `410` - the page is removed permanently. Search engines drop it sooner than a page that is only missing.
+
+For example:
+
+	302:
+	/sale: /summer-sale
+
+	410:
+	/old-product: /
+
 == Screenshots ==
 
 1. Redirection rules list
