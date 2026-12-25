@@ -77,7 +77,8 @@ Put a status code with a colon on its own line to use it for all rules below, un
 These codes show an error instead of redirecting. A rule still needs a target, but it is not used:
 
 - `403` - access is forbidden.
-- `410` - the page is removed permanently. Search engines drop it sooner than a page that is only missing.
+- `404` - the page is not found.
+- `410` - the page is removed permanently. Search engines drop it sooner than with 404.
 
 For example:
 
