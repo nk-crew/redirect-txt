@@ -13,7 +13,13 @@ const isMac = window.navigator.platform.indexOf('Mac') > -1;
 const getStatusCodes = () => [
 	[301, __('The page moved permanently.', 'redirect-txt')],
 	[302, __('The page moved temporarily.', 'redirect-txt')],
-	[303, __('Shows another page after a form is submitted.', 'redirect-txt')],
+	[
+		303,
+		__(
+			'Same as 302, but always drops submitted form data.',
+			'redirect-txt'
+		),
+	],
 	[307, __('Same as 302, but keeps submitted form data.', 'redirect-txt')],
 	[308, __('Same as 301, but keeps submitted form data.', 'redirect-txt')],
 	[403, __('No redirect: access is forbidden.', 'redirect-txt')],
